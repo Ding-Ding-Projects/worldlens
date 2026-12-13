@@ -1,5 +1,14 @@
 # Roadmap
 
+## Feature delivery, 2026-12-13
+
+- [x] Record 139 feature requirements and three additional obligations across five scopes in the [inventory](docs/contracts/feature-delivery-inventory.md).
+- [ ] Resolve the eight undecided surface assessments and verify existing implementation claims.
+- [ ] Finish the six [preserved branches](CLOSEOUT_PROMPT.md) before activating their workflows.
+- [ ] Complete the remaining applicable workflows, documentation, packaging and runtime evidence.
+
+已記錄 139 項功能要求同三項額外交付要求。仍要確認八項適用範圍，完成六條分支同其餘適用功能，再逐項驗證。
+
 ## Every surface on the design system, 2026-10-27
 
 - [x] Publish the Material 3 spec shape names (`extra-small` … `extra-large`) from the design-system token sheet with the short names as aliases, plus `extra-long1..4` durations and the two disabled opacities.

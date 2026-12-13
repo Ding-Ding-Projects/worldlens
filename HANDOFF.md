@@ -1,3 +1,9 @@
+# Preservation update, 2026-12-13
+
+See the [current handoff](CLOSEOUT_PROMPT.md) for the six unfinished branches, recovery steps and verification limits. The [feature inventory](docs/contracts/feature-delivery-inventory.md) and [workflow designs](design/workflow-studio/HANDOFF.md) are source records. They do not establish runtime support.
+
+六條分支嘅未完成工作同復原步驟已記錄喺交接文件。清單同設計圖唔代表功能已通過驗證。
+
 # Every README picture renewed where it can be, 2026-10-27
 
 Asked to renew every screenshot the README shows and push. The README shows 90 pictures. What

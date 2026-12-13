@@ -1,27 +1,26 @@
-# Closeout prompt
+# Worldlens feature delivery handoff
 
-Paste the block below into a new session to continue. Written 2026-11-25. It records state up to the commit that adds this file.
+Updated 2026-12-13 01:37 EST. Work stopped for preservation. The previous goal was cleared. This record does not start or authorize more work.
 
 ```text
-Repository: Ding-Ding-Projects/worldlens (public). Default branch: main.
+Source: Ding-Ding-Projects/worldlens, main. The previous release baseline was v1.0.2514 at 6d88b9674e718114b0e34191c23a04a9f660a5a3.
+Objective if resumed: finish every applicable requirement across desktop, hosted workspace, documentation, embedded viewer and repository deliverables. Keep unrelated changes and historical references intact.
 
-Goal in progress: build every required feature in docs/contracts/feature-delivery-inventory.json (127 tracked, all still "pending review"). Not finished.
+Main includes 012c913d (139 requirements plus three delivery obligations, 710 surface assessments) and 8da04701 (14 design boards in seven categories in design/workflow-studio). The inventory records 431 direct, 86 supporting, 103 indirect, 82 excluded and eight undecided assessments. These are applicability counts, not implementation verdicts. No new runtime delivery is claimed.
 
-Read first: design/HANDOFF.md, the three entries dated 2026-11-25, newest first.
+The following remote branches preserve incomplete work. Do not merge them wholesale.
+* ai/feature/20261213-actions 2304aeee. Connect reminder preferences, quiet hours and action styling to startup, settings and motion consumers.
+* ai/feature/20261213-admission 1be37937. The admission plugin lacks Visitor and LogProtection. Finish the visitor transport and operator controls before use.
+* ai/feature/20261213-queue 1d20ab87. Add canSkip and canMove, align confirmation and Run now, then wire update, backup and render consumers.
+* ai/feature/20261213-requests 813c952b. Request and collection models only. Rebuild transport.ts from a trusted source. The interrupted file contained only zero bytes and was excluded. Finish the runner and editor.
+* ai/feature/20261213-studio 76c29980. The exported builder entry point is missing. Finish the module and visual editor before integration.
+* ai/feature/20261213-release dcfed717. The batch invocation passes -BuildCommit but the PowerShell publisher does not accept it. Finish source validation, duplicate handling and full asset readback before use.
 
-On main now: guided tours, quick add, update coming soon card, data folders with Git history, phone-size PDF in the release job (proved in release v1.0.2490), one-command setup, TinyMCE for marker notes, type generator and JSON editor, dockview under the Work tabs (public dockview package).
+No changes survived in the shell, documentation front end, installer studio or machine manager lanes. Re-establish those scopes on fresh branches if work resumes. Reconcile the full inventory and existing handoff notes before assigning the remaining work. Keep the updater package whole under 2,000,000,000 bytes. Prior engine and installation notes remain historical.
 
-Updates were broken from v1.0.2493 to v1.0.2497 (the update package passed 2,000,000,000 bytes and was split). Fixed and proved in v1.0.2500: one package of 1,989,935,163 bytes, and this PC updated to it. The margin is about 10 MB; the release job now fails rather than split an update package, so watch the size when adding anything large.
-
-Issue #192 (closed): installed builds 1.0.2490 to 1.0.2502 shipped the Worldlens app (TypeScript) engine without the packages it imports, because electron-builder drops a node_modules folder at the root of a copied file set. Fixed on main: one render-engines file set, an afterPack check that loads the packaged engine, import-graph staging (5.24 MB, was 96 MB), automatic reinstall from resources/render-engines/typescript-engine.zip, and a picker that reads the engine's real state. Proved in release v1.0.2504 (run 45748789186): one update package of 1,983,670,323 bytes, this PC updated to it, typescript/node_modules is in the installed app, and the installed engine loads under the app's own runtime. NOT yet done: a full render with that engine, and the reinstall progress and the picker seen in the running interface.
-
-Next steps:
-0. In installed v1.0.2504 or later, render a small world with the Worldlens app engine selected, and look at Settings > Render engine choice.
-1. gh run list --branch main --limit 5 and confirm the newest run is green and published a release.
-2. Install that release and look at, in the running app: a tab split and a saved layout in Work, the marker note editor, the type generator, Settings > Updates, a quick add entry, and a profile-folder move followed by a restart.
-3. Add a captured tour step to the README and site through the screenshot evidence route (scripts/check-screenshot-evidence.mjs).
-4. Change the site's hosting articles to the one-command setup.
-5. Investigate the three tests that are red on a Windows checkout: two in pathFieldPolicy.test.ts, one in narrator.test.ts.
-
-Rules: read AGENTS.md. Node 26 breaks the test runner on this machine; use Node 24. App.test.ts takes several minutes; run it alone. Commit author and committer are Claude Fable 5.2 <noreply@anthropic.com>, per the canonical instructions (AGENTS.md here is a mirror that still says Claude Fable 5; history carries both). Never force-push. On this machine design/node_modules had files overwritten with null bytes; if a build fails on "Invalid character" or pnpm reports a null byte, delete the affected package folder under node_modules/.pnpm (or node_modules/.modules.yaml) and run pnpm install --frozen-lockfile.
+No local build, functional tests, lint, review or screenshots for this pass. Check the actual release, workflow, deployment and installation separately. Existing gallery images are historical. Do not treat mockups, file presence or publication as runtime proof.
 ```
+
+## 廣東話
+
+今次已按要求停工保存。主線有更新咗嘅清單同設計圖，六條分支保留未完成嘅實作。清單數字只代表適用範圍，唔代表功能已經驗證。今次冇喺本機建置、測試、審查或者擷取畫面。日後獲准繼續先逐項接駁同驗證。
