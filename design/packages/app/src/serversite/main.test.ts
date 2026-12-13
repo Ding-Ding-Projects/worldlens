@@ -35,8 +35,8 @@ describe("server management site", () => {
         const book = await loadAccounts(dir);
         expect(book.openForOwner).toBe(true);
         book.registerOwner({
-            name: "SpongeBob",
-            password: "krabby patty 42",
+            name: "Casey",
+            password: "maple trail 42",
             totp: null,
             passkey: null,
             policy: ["password"],

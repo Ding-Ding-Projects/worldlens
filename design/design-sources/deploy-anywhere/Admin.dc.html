@@ -134,10 +134,10 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { running: true }; }
   renderVals() {
     const r = this.state.running;
-    const log = ['[20:31:02 INFO]: Done (6.214s)! For help, type "help"', '[20:33:40 INFO]: ahsook joined the game', '[20:34:12 INFO]: Saving the game (this may take a moment!)', '[20:34:12 INFO]: Saved the game', '[20:36:55 INFO]: Biscuit the wolf was slain by Zombie', '[20:40:01 INFO]: Nightly backup 2026-11-23 queued for 03:00'];
-    const players = [['ahsook','Overworld · 196, 64, 151'],['Steve','Nether · -40, 70, 12'],['alex_builds','Overworld · 1024, 80, -300']].map(([name, where]) => ({ name, where }));
+    const log = ['[20:31:02 INFO]: Done (6.214s)! For help, type "help"', '[20:33:40 INFO]: river_builder joined the game', '[20:34:12 INFO]: Saving the game (this may take a moment!)', '[20:34:12 INFO]: Saved the game', '[20:36:55 INFO]: Biscuit the wolf was slain by Zombie', '[20:40:01 INFO]: Nightly backup 2026-11-23 queued for 03:00'];
+    const players = [['river_builder','Overworld · 196, 64, 151'],['Steve','Nether · -40, 70, 12'],['alex_builds','Overworld · 1024, 80, -300']].map(([name, where]) => ({ name, where }));
     const areas = [['tune','Server settings'],['public','Worlds'],['extension','Plugins and mods'],['backup','Backups'],['map','Live map'],['gavel','Bans and allow list'],['schedule','Schedules'],['system_update','Updates']].map(([icon, label]) => ({ icon, label }));
-    const people = [['shield_person','Swiftie','Passkey and authenticator code','Owner','true'],['person','ahsook','Password and authenticator code','Moderator','false'],['person','alex_builds','Passkey','Viewer','false']].map(([icon, name, how, role, owner]) => ({ icon, name, how, role, owner }));
+    const people = [['shield_person','Morgan','Passkey and authenticator code','Owner','true'],['person','river_builder','Password and authenticator code','Moderator','false'],['person','alex_builds','Passkey','Viewer','false']].map(([icon, name, how, role, owner]) => ({ icon, name, how, role, owner }));
     return { theme: this.props.theme ?? 'dark', log, players, areas, people, state: r ? 'Running' : 'Stopped', dot: r ? 'var(--wl-primary)' : 'var(--wl-outline)', runIcon: r ? 'stop' : 'play_arrow', runLabel: r ? 'Stop' : 'Start', toggleRun: () => this.setState({ running: !r }) };
   }
 }

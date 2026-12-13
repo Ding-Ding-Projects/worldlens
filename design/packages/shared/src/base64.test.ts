@@ -102,7 +102,7 @@ describe("streaming", () => {
     });
 });
 
-describe("padding Shek Q", () => {
+describe("padding validation", () => {
     it("pads every remainder exactly like RFC 4648 section 10", () => {
         const vectors: [string, string][] = [["", ""], ["f", "Zg=="], ["fo", "Zm8="], ["foo", "Zm9v"], ["foob", "Zm9vYg=="], ["fooba", "Zm9vYmE="], ["foobar", "Zm9vYmFy"]];
         for (const [plain, encoded] of vectors) {

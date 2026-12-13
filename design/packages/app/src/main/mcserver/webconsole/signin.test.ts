@@ -171,8 +171,8 @@ describe("management site accounts", () => {
         const book = new AccountBook();
         expect(book.openForOwner).toBe(true);
         const owner = book.registerOwner({
-            name: "SpongeBob",
-            password: "krabby patty 42",
+            name: "Casey",
+            password: "maple trail 42",
             totp: null,
             passkey: null,
             policy: ["password"],
@@ -190,8 +190,8 @@ describe("management site accounts", () => {
                 now,
             }),
         ).toThrow(/already has an owner/);
-        expect(book.signIn("spongebob", { password: "krabby patty 42" }, now)?.id).toBe(owner.id);
-        expect(book.signIn("SpongeBob", { password: "wrong password!" }, now)).toBeNull();
+        expect(book.signIn("casey", { password: "maple trail 42" }, now)?.id).toBe(owner.id);
+        expect(book.signIn("Casey", { password: "wrong password!" }, now)).toBeNull();
     });
 
     it("needs every factor the owner chose, and the owner must set them all up first", () => {

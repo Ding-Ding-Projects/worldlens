@@ -123,7 +123,6 @@ export const REQUIRED_IDS = Object.freeze([
   "drawesome-drawing",
   "live-charts",
   "job-experience-document-label",
-  "guided-tour",
   "update-coming-soon",
   "settings-quick-add",
   "data-folder-choice",
@@ -133,6 +132,19 @@ export const REQUIRED_IDS = Object.freeze([
   "quicktype-studio",
   "site-pdf-edition",
   "interactive-setup",
+  "important-button-shine",
+  "clean-mess-reminder",
+  "path-drop-helper",
+  "remote-quick-pack",
+  "test-vm-manager",
+  "installer-builder",
+  "container-web-app-builder",
+  "minecraft-whitelist-approval",
+  "api-running-machine",
+  "queue-instead-of-wait",
+  "install-on-path",
+  "local-installer-release",
+  "ci-disabled-drumroll",
 ]);
 // Required delivery contracts also exist outside the feature catalogue. Keep this
 // independent list so omission of an entire companion cannot pass the checker.
@@ -141,7 +153,6 @@ export const REQUIRED_DELIVERY_IDS = Object.freeze([
   "build-gui-companion",
   "hosted-deployment-tools",
 ]);
-const ALL_REQUIRED_IDS = Object.freeze([...REQUIRED_IDS, ...REQUIRED_DELIVERY_IDS]);
 export const SURFACES = Object.freeze([
   "desktop",
   "hosted-workspace",
@@ -152,25 +163,41 @@ export const SURFACES = Object.freeze([
 
 export function renderMarkdownInventory(document) {
   const cell = (value) => String(value).replaceAll("|", "\\|").replace(/[\r\n]+/gu, " ");
+  const review = document.catalogueReview;
+  const applicabilityLabels = {
+    applicable: "Required",
+    "not-applicable": "Excluded",
+    "pending-review": "Open",
+    "supporting-deliverable": "Supporting",
+    "not-directly-rendered": "Indirect",
+  };
   const rows = [...document.features, ...(document.deliveryObligations ?? [])].map((feature) => {
     const mapped = SURFACES.filter((surface) => feature.surfaces[surface].sourceMapping);
     const paths = [...new Set([
       ...(feature.sourceEvidence ?? []).map((evidence) => evidence.path),
       ...mapped.flatMap((surface) => feature.surfaces[surface].sourceMapping.paths ?? []),
     ])];
-    return `| \`${cell(feature.id)}\` | ${cell(feature.title)} | ${mapped.join(", ") || "None recorded"} | ${paths.map((path) => `\`${cell(path)}\``).join(", ") || "Not yet mapped"} | ${cell(feature.reviewState ?? "pending-review")} |`;
+    const applicability = SURFACES.map((surface) => applicabilityLabels[feature.surfaces[surface].applicability]);
+    return `| \`${cell(feature.id)}\` | ${cell(feature.title)} | ${applicability.join(" | ")} | ${paths.map((path) => `\`${cell(path)}\``).join(", ") || "Not yet mapped"} | ${cell(feature.reviewState ?? "pending-review")} |`;
   });
   return [
     "# Feature delivery inventory draft", "",
     "Generated from `feature-delivery-inventory.json`. Run `node scripts/check-feature-delivery-inventory.mjs --write-markdown` after changing that ledger. The independent required-ID list remains in the checker.", "",
     `Baseline: \`${document.baseline}\`. ${cell(document.status)}.`, "",
     `${document.features.length} feature requirements and ${(document.deliveryObligations ?? []).length} additional delivery obligations are tracked across ${SURFACES.length} separately assessed scopes. Public identifiers retain ordinary technical wording. Source mappings identify code presence only. They do not establish implementation completeness, runtime acceptance or capture acceptance. Per-surface reasons, limitations and evidence remain in the JSON.`, "",
-    "| Identifier | Requirement | Scopes with recorded source mapping | Source paths | Review state |",
-    "| --- | --- | --- | --- | --- |", ...rows, "",
+    ...(review ? [
+      `Catalogue revision \`${cell(review.sourceRevision)}\` reconciles the previous ${review.previousCount} requirements. It adds ${review.added} requirements, keeps ${review.retainedPublicIds.length} stable public IDs for renamed requirements, and folds ${review.consolidated.map(({ previousId, currentId }) => `\`${cell(previousId)}\` into \`${cell(currentId)}\``).join(", ")}.`, "",
+    ] : []),
+    "Required marks a direct obligation. Supporting and Indirect mark delivery evidence or a related workflow such as a documented hand-off. Excluded has a named scope reason in the JSON. Open requires a further applicability decision.", "",
+    "| Identifier | Requirement | Desktop | Hosted workspace | Documentation site | Embedded viewer | Repository | Source paths | Review state |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", ...rows, "",
     "## Exclusions", "",
     ...document.exclusions.map((entry) => `- \`${cell(entry.id)}\`: ${cell(entry.reason)}`), "",
     "## Verification", "",
     "The checker compares this complete companion with the JSON and separately validates all required IDs and surface assessments. A valid inventory may still be incomplete. Use `--require-complete` to reject pending acceptance; never convert missing proof into a verified label.", "",
+    "## 廣東話", "",
+    `呢份清單有 ${document.features.length} 項功能要求同 ${(document.deliveryObligations ?? []).length} 項額外交付要求，逐一記錄桌面程式、託管工作區、文件網站、內嵌地圖檢視器同程式碼庫嘅適用情況。原始碼連結只表示搵到相關實作，實際操作同畫面驗證仍然有待完成。每個範圍嘅適用原因、限制同證據記錄喺 JSON。`, "",
+    "「Required」表示直接適用。「Supporting」同「Indirect」表示交付證據或相關流程，例如交由桌面程式處理。「Excluded」嘅原因記錄喺 JSON。「Open」表示仍要確認係咪適用。用 `--require-complete` 檢查時，未完成驗證嘅項目會令檢查失敗。", "",
   ].join("\n");
 }
 
@@ -204,9 +231,14 @@ export function validateInventory(document, options = {}) {
   const seen = new Set();
   if (!Array.isArray(document.deliveryObligations))
     failures.push("Missing additional delivery obligations");
+  const featureIds = new Set(REQUIRED_IDS);
+  const deliveryIds = new Set(REQUIRED_DELIVERY_IDS);
+  for (const feature of document.features)
+    if (!featureIds.has(feature.id)) failures.push(`Unexpected catalogue feature: ${feature.id}`);
+  for (const obligation of document.deliveryObligations ?? [])
+    if (!deliveryIds.has(obligation.id)) failures.push(`Unexpected delivery obligation: ${obligation.id}`);
   for (const feature of [...document.features, ...(document.deliveryObligations ?? [])]) {
-    if (!ALL_REQUIRED_IDS.includes(feature.id) || seen.has(feature.id))
-      failures.push(`Unknown or duplicate feature: ${feature.id}`);
+    if (seen.has(feature.id)) failures.push(`Unknown or duplicate feature: ${feature.id}`);
     seen.add(feature.id);
     if (!feature.title?.trim() || !feature.requirement?.trim())
       failures.push(`Missing requirement: ${feature.id}`);
@@ -279,7 +311,7 @@ export function validateInventory(document, options = {}) {
       }
     }
   }
-  for (const id of ALL_REQUIRED_IDS)
+  for (const id of [...REQUIRED_IDS, ...REQUIRED_DELIVERY_IDS])
     if (!seen.has(id)) failures.push(`Missing required feature: ${id}`);
   if (document.status === "complete" && pending.length)
     failures.push("Complete status contradicts pending acceptance");

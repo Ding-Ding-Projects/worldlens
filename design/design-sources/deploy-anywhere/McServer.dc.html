@@ -146,7 +146,7 @@ input::placeholder{color:var(--wl-on-surf-var);opacity:1}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light", "contrast"], "default": "dark"}, "$preview": {"width": 1440, "height": 900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { kind: 1, target: 0, players: 20, port: 25565, mem: 6, step: null, done: false, auth: { Password: true, 'Passkey (huikey)': true, 'Authenticator code (TOTP)': false } };
+  constructor(props) { super(props); this.state = { kind: 1, target: 0, players: 20, port: 25565, mem: 6, step: null, done: false, auth: { Password: true, 'Passkey': true, 'Authenticator code (TOTP)': false } };
     this.stages = ['Check the bundled base image','Add the server, world and management site','Accept the Minecraft EULA you agreed to','Create the virtual machine','Boot, start the server, wait for players to be able to join','Pin it under Running copies']; }
 
   startDeploy() {
@@ -167,7 +167,7 @@ class Component extends DCLogic {
     const S = this.state;
     const kinds = ['Vanilla','Paper','Fabric','Forge','NeoForge','Purpur'].map((label, i) => ({ label, sel: S.kind === i ? 'true' : 'false', pick: () => this.setState({ kind: i }) }));
     const targets = ['Hyper-V','VirtualBox','VMware','QEMU','Bootable USB','Export image'].map((label, i) => ({ label, sel: S.target === i ? 'true' : 'false', pick: () => this.setState({ target: i }) }));
-    const icons = { Password: 'password', 'Passkey (huikey)': 'passkey', 'Authenticator code (TOTP)': 'pin' };
+    const icons = { Password: 'password', 'Passkey': 'passkey', 'Authenticator code (TOTP)': 'pin' };
     const auth = Object.keys(S.auth).map((label) => ({ label, icon: icons[label], on: S.auth[label] ? 'true' : 'false', toggle: () => this.setState({ auth: { ...S.auth, [label]: !S.auth[label] } }) }));
     const on = Object.keys(S.auth).filter((k) => S.auth[k]);
     const authNote = on.length === 0 ? 'Turn on at least one way to sign in.' : on.length === 1 ? 'One factor: ' + on[0] + '.' : 'Every sign-in needs: ' + on.join(' and ') + '.';

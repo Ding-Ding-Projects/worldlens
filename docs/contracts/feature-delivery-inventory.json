@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "baseline": "11cd248f9a13c6547474a0cfe168b2958751be60",
   "status": "Incomplete implementation and acceptance inventory; no all-feature completion claim",
-  "scope": "Five separately tracked surface scopes. Applicability is a conservative draft, not a completed semantic audit.",
-  "acceptance": "All current runtime and capture acceptance remains pending. Historical reports are not current proof.",
+  "scope": "Five separately tracked scopes. Each row records direct requirements, hand-offs, supporting deliverables or project-specific exclusions. Existing source and acceptance baselines stay attached to their evidence.",
+  "acceptance": "Current runtime and capture acceptance remain pending. Historical reports and source presence do not prove the current surface behavior.",
   "exclusions": [
     {
       "id": "readme-prompt-banner",
@@ -49,7 +49,7 @@
     },
     {
       "id": "documentation-companion",
-      "details": "The universal additional documentation companion and the dedicated build GUI are independent delivery obligations, not completed by the existing hosted product bundle."
+      "details": "The universal additional documentation companion and the dedicated build GUI are independent delivery obligations, not completed by the existing hosted product bundle. Live deployment, source-derived Canvas coverage and released companion proof remain pending."
     }
   ],
   "features": [
@@ -970,7 +970,7 @@
     {
       "id": "motion",
       "title": "Material Design 3 motion with a complete reduced-motion path",
-      "requirement": "Motion follows Material Design 3 motion everywhere and is one of the persisted appearance values a person can customize and schedule. Every animated surface treats reduced-motion respect as a completion blocker rather than polish: the animated rainbow settles on one hue, the super-confirmation and ladder animations stay understandable without motion, and Low stimulation composes with the operating-system preference instead of overriding it. Motion never becomes the only carrier of a state.",
+      "requirement": "Motion follows Material Design 3 motion everywhere and is one of the persisted appearance values a person can customize and schedule. Every animated surface treats reduced-motion respect as a completion blocker rather than polish: the animated rainbow settles on one hue, the super-confirmation and ladder animations stay understandable without motion, and Low stimulation composes with the operating-system preference instead of overriding it. Motion never becomes the only carrier of a state. The live animation editor has per-kind on/off, duration, delay, stagger, easing, distance and scale, previews, a global speed multiplier and switch, presets, custom profiles, reset and JSON import/export. Installation successes and failures use distinct accessible takeovers with exact results, dismissal, reduced motion and sound preferences.",
       "surfaces": {
         "desktop": {
           "applicability": "applicable",
@@ -4145,7 +4145,7 @@
     {
       "id": "landing-site",
       "title": "A Material Design 3 GitHub Pages carrying every feature",
-      "requirement": "Every public repository application ships a Material Design 3 GitHub Pages; private repositories are exempt from mandatory creation. Each existing GitHub Pages is a landing, documentation, download, status, settings, and link surface, says so visibly, and is never the primary runtime, a playable game, or an embedded imitation of the product. It strictly carries every user-facing feature in this catalogue as a GitHub Pages equivalent operating on its own content and per-visitor local storage, guarded by a hand-written enumeration that fails the docs build when one is missing, and it is as customizable and tabbed as the application. It presents every feature the project has, bundles every asset locally with no CDN, hosted font, or analytics, states the version it documents, and never presents unreleased work as shipped.",
+      "requirement": "Every public repository application ships a Material Design 3 GitHub Pages; private repositories are exempt from mandatory creation. Each existing GitHub Pages is a landing, documentation, download, status, settings, and link surface, says so visibly, and is never the primary runtime, a playable game, or an embedded imitation of the product. It strictly carries every user-facing feature in this catalogue as a GitHub Pages equivalent operating on its own content and per-visitor local storage, guarded by a hand-written enumeration that fails the docs build when one is missing, and it is as customizable and tabbed as the application. It presents every feature the project has, bundles every asset locally with no CDN, hosted font, or analytics, states the version it documents, and never presents unreleased work as shipped. Organize complete documentation and wiki articles around actual user tasks and guided examples with working search, adjacent independent regex builders and visitor-owned progress. Include complete built and live navigation and source provenance.",
       "surfaces": {
         "desktop": {
           "applicability": "applicable",
@@ -4972,7 +4972,7 @@
     {
       "id": "auto-updates",
       "title": "Chrome-style automatic updates",
-      "requirement": "Every installed user-facing application checks for updates at startup and on a bounded background schedule, validates the unsigned Squirrel feed metadata and package hashes over HTTPS without interrupting work, stages the update, and shows a persistent non-blocking ready banner with the exact version, a release-note link, an unsigned-artifact warning, **Restart to install update**, and **Later**. Restart happens only on the person's choice with unsaved-work protection. The updater is on by default with a visible state and a manual **Check for updates** command, and an update bug or failure is never hidden behind a spinner.",
+      "requirement": "Every installed user-facing application checks for updates at startup and on a bounded background schedule, validates the unsigned Squirrel feed metadata and package hashes over HTTPS without interrupting work, stages the update, and shows a persistent non-blocking ready banner with the exact version, a release-note link, an unsigned-artifact warning, **Restart to install update**, and **Later**. Restart happens only on the person's choice with unsaved-work protection. The updater is on by default with a visible state and a manual **Check for updates** command, and an update bug or failure is never hidden behind a spinner. For an accepted release, record independent proof of safe matching-installation update and actual installed version. Unavailable lifecycle or consent remains a pending installation verdict.",
       "surfaces": {
         "desktop": {
           "applicability": "applicable",
@@ -6319,14 +6319,22 @@
     {
       "id": "onboarding-wizard",
       "title": "Practical in-application onboarding",
-      "requirement": "Every application provides a practical first-run setup wizard that performs real setup actions, shows progress and truthful results, supports Back and Next, saves and resumes progress, allows optional steps to be skipped where appropriate, remains keyboard accessible and localized, and opens the productive workspace after completion. A marketing or documentation website does not substitute for this workflow.",
+      "requirement": "Every application provides a practical first-run setup wizard that performs real setup actions, shows progress and truthful results, supports Back and Next, saves and resumes progress, allows optional steps to be skipped where appropriate, remains keyboard accessible and localized, and opens the productive workspace after completion. A marketing or documentation website does not substitute for this workflow. The complementary guided tour applies on each interactive surface. Every surface ships a guided tour: a small card anchored beside the real control it explains, a highlight ring, a step heading, Back, Skip this step, Next and close. A step whose control is hidden says so and offers to reveal it. The tour is offered once after setup, reachable from Help, Settings and the command palette as Take a tour, resumes where it stopped, has a short tour per destination, and is keyboard, screen-reader and reduced-motion safe.",
       "surfaces": {
         "desktop": {
           "applicability": "applicable",
           "reason": "Universal interactive-surface requirement; platform-specific mediation and limitations require explicit review.",
           "implementation": "pending-review",
           "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending"
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "design/packages/ui/src/components/tutorial/TourList.vue"
+            ],
+            "consumer": "The shared interface exposes a tour list.",
+            "limitation": "Full anchored tour navigation, per-destination tours and restored progress remain pending.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
         },
         "hosted-workspace": {
           "applicability": "applicable",
@@ -6337,14 +6345,14 @@
         },
         "documentation-site": {
           "applicability": "applicable",
-          "reason": "Universal interactive-surface requirement; platform-specific mediation and limitations require explicit review.",
+          "reason": "Provide the complementary guided tour using real controls. Native first-run setup remains in the product workspace.",
           "implementation": "pending-review",
           "runtimeAcceptance": "pending",
           "captureAcceptance": "pending"
         },
         "embedded-bluemap-viewer": {
           "applicability": "applicable",
-          "reason": "Universal interactive-surface requirement; platform-specific mediation and limitations require explicit review.",
+          "reason": "Provide the complementary guided tour using real controls. Native first-run setup remains in the product workspace.",
           "implementation": "pending-review",
           "runtimeAcceptance": "pending",
           "captureAcceptance": "pending"
@@ -6357,7 +6365,13 @@
           "captureAcceptance": "not-a-capture-verdict"
         }
       },
-      "sourceEvidence": [],
+      "sourceEvidence": [
+        {
+          "path": "design/packages/ui/src/components/tutorial/TourList.vue",
+          "baseline": "6d88b9674e718114b0e34191c23a04a9f660a5a3",
+          "status": "source-present; anchored steps, persistence and all-surface interaction unverified"
+        }
+      ],
       "focusedInventory": null,
       "reviewState": "pending-review"
     },
@@ -6465,7 +6479,7 @@
     {
       "id": "virtual-disk-manager",
       "title": "Full Windows virtual disk manager",
-      "requirement": "Every application that runs on Windows ships a full manager for VHD, VHDX and VHD Set files with ISO attach: create, attach, detach, grow, shrink, compact, convert, differencing chains and merges, VHD Set checkpoints, identity, metadata, mirror and change tracking, Dev Drive and native boot, each through a route that exists on Windows Home, naming that route and offering the equivalent script, plus Quick pack into a hash-verified, automatically grown VHDX that never overwrites.",
+      "requirement": "Every application that runs on Windows ships a full manager for VHD, VHDX and VHD Set files with ISO attach: create, attach, detach, grow, shrink, compact, convert, differencing chains and merges, VHD Set checkpoints, identity, metadata, mirror and change tracking, Dev Drive and native boot, each through a route that exists on Windows Home, naming that route and offering the equivalent script, plus Quick pack into a hash-verified, automatically grown VHDX that never overwrites. Provide default-on express Quick pack that starts on a valid drop or selection without a plan confirmation and refuses unsuitable inputs without writing.",
       "surfaces": {
         "desktop": {
           "applicability": "applicable",
@@ -6998,61 +7012,6 @@
       "reviewState": "pending-review"
     },
     {
-      "id": "guided-tour",
-      "title": "Guided Take a tour",
-      "requirement": "Every surface ships a guided tour: a small card anchored beside the real control it explains, a highlight ring, a step heading, Back, Skip this step, Next and close. A step whose control is hidden says so and offers to reveal it. The tour is offered once after setup, reachable from Help, Settings and the command palette as Take a tour, resumes where it stopped, has a short tour per destination, and is keyboard, screen-reader and reduced-motion safe.",
-      "surfaces": {
-        "desktop": {
-          "applicability": "applicable",
-          "reason": "An overall seven-step tour exists; per-destination tours, the hidden-control step and the Help and Settings entries are in progress.",
-          "implementation": "pending-review",
-          "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending",
-          "sourceMapping": {
-            "paths": [
-              "design/packages/ui/src/components/tutorial/TutorialOverlay.vue",
-              "design/packages/ui/src/components/tutorial/tutorialSteps.ts",
-              "design/packages/ui/src/components/tutorial/tutorialController.ts",
-              "design/packages/ui/src/components/tutorial/TourList.vue",
-              "design/design-sources/take-a-tour/README.md"
-            ],
-            "consumer": "The shell mounts the tour overlay; the command palette, Help and Settings start the overall tour or one of eight page tours, and each step anchors to a live control.",
-            "limitation": "Focus moves to the card rather than the highlighted control. The Settings list sits under Diagnostics and is not found by Settings search. Seen once in a packaged build on a throwaway profile (step 1 of the overall tour from the palette); page tours, the hidden-control step, reduced motion and high contrast are covered by tests only. No capture in the README or site yet.",
-            "sourceCommit": "7570eadfa644b9a399660391cb7ed58ef50a4c80"
-          }
-        },
-        "hosted-workspace": {
-          "applicability": "applicable",
-          "reason": "Shares the desktop interface.",
-          "implementation": "pending-review",
-          "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending"
-        },
-        "documentation-site": {
-          "applicability": "applicable",
-          "reason": "Universal interactive-surface requirement; not yet reviewed on this surface.",
-          "implementation": "pending-review",
-          "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending"
-        },
-        "embedded-bluemap-viewer": {
-          "applicability": "applicable",
-          "reason": "Universal interactive-surface requirement; not yet reviewed on this surface.",
-          "implementation": "pending-review",
-          "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending"
-        },
-        "repository-deliverables": {
-          "applicability": "applicable",
-          "reason": "README and site must show a captured tour step.",
-          "implementation": "pending-review",
-          "runtimeAcceptance": "pending",
-          "captureAcceptance": "pending"
-        }
-      },
-      "sourceEvidence": []
-    },
-    {
       "id": "update-coming-soon",
       "title": "Update coming soon with detailed progress",
       "requirement": "An application that updates itself shows an Update coming soon state while a newer build is being made but is not yet published: the build number, every stage with its own state, 24-hour start and elapsed time, a labelled estimate and what the build will contain. It never installs anything, never invents progress, and becomes the ordinary update offer once published.",
@@ -7534,13 +7493,639 @@
         }
       },
       "sourceEvidence": []
+    },
+    {
+      "id": "important-button-shine",
+      "title": "Animated primary-action highlight",
+      "requirement": "Single primary action per view, dialog, sheet, wizard step or card with a breathing accent glow and sweeping sheen. Exclude secondary and disabled actions. Destructive actions show the highlight only while two-key confirmation is held. Expose separate motion controls and preserve contrast and primary emphasis with reduced motion, low stimulation or motion off.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application owns the complete workflow and its settings.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "The hosted workspace owes the applicable native or browser workflow and explicit hand-offs.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The documentation site owes the applicable browser workflow and a complete article.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "pending-review",
+          "reason": "Apply the requirement to controls the embedded map owns. Determine the exact integration boundary before classifying individual controls.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Source-bound design, implementation and acceptance evidence support each applicable interface.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "clean-mess-reminder",
+      "title": "Dismissible three-hour reminder",
+      "requirement": "Show the reminder with the complete approved copy at most once every three hours across windows and restarts. Allow dismissal, postponement and disabling. Respect quiet hours, sound, localization and reduced motion without stealing focus.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application owns the complete workflow and its settings.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "The hosted workspace owes the applicable native or browser workflow and explicit hand-offs.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The documentation site owes the applicable browser workflow and a complete article.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "pending-review",
+          "reason": "Apply the requirement to controls the embedded map owns. Determine the exact integration boundary before classifying individual controls.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Source-bound design, implementation and acceptance evidence support each applicable interface.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "path-drop-helper",
+      "title": "Drag and drop beside path fields",
+      "requirement": "Each editable file and folder field offers an adjacent helper alongside Browse and typing. Accept one correctly typed item, preserve the original value on rejection and give the reason. The window-wide drop target yields to the focused field helper. Verify wrong kind, extension and count in the built interface.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "Native editable paths require field-local validation plus Browse and typing.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "Apply to hosted writable file or folder inputs without treating server paths as browser-local paths.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "pending-review",
+          "reason": "Inventory editable file-selection or path controls before deciding individual applicability.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded map owns map navigation rather than native folder or file-path entry. Reassess if its owning controls add an editable path field.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Document path-kind validation and retain built wrong-kind and valid-drop evidence.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "remote-quick-pack",
+      "title": "Remote Quick pack",
+      "requirement": "Offer an optional Windows-hosted CI route for Quick pack with encrypted per-job transfer, bounded parts, capacity checks, assisted CLI sign-in and cancellation. Reassemble and hash-check input and output. Protect file names and credentials in public logs and verify temporary-resource cleanup after a real large round trip.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "Native Windows workflow and actual runtime results are required within the installed application.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "design/packages/app/src/main/vdisk/manager.ts"
+            ],
+            "consumer": "The virtual disk manager supports local Quick pack.",
+            "limitation": "This establishes the local workflow only. Encrypted remote execution and transfer proof remain pending.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
+        },
+        "hosted-workspace": {
+          "applicability": "not-directly-rendered",
+          "reason": "The hosted workspace explains the Windows host requirement and gives the supported native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The feature article explains the Windows workflow, support limits and native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded viewer has no native Windows workspace or host-management controls.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "The repository records source-bound outputs, privacy boundaries and host verification.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "test-vm-manager",
+      "title": "Test virtual machine manager",
+      "requirement": "Provide one-click creation, verified media acquisition, configuration, health, snapshots and recovery for supported Windows, Windows Server, Ubuntu and Debian guests on supported Windows hypervisors. Cover a guided Windows Server domain controller, existing machine preservation, ownership, credentials and consent. Provide searchable groups, pins, labels and colours.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "Native Windows workflow and actual runtime results are required within the installed application.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "not-directly-rendered",
+          "reason": "The hosted workspace explains the Windows host requirement and gives the supported native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The feature article explains the Windows workflow, support limits and native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded viewer has no native Windows workspace or host-management controls.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "The repository records source-bound outputs, privacy boundaries and host verification.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "installer-builder",
+      "title": "Visual installer builder and converter",
+      "requirement": "Provide an independent installer project studio, editable setup flows, a payload explorer and virtual-disk import. Build and convert supported Inno Setup, NSIS, MSI, Squirrel.Windows, self-extracting and portable outputs using pinned toolchains. Default to unsigned builds, verify optional signing and real installations, and resume remote job downloads and hash verification after reopening.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "Native Windows workflow and actual runtime results are required within the installed application.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "not-directly-rendered",
+          "reason": "The hosted workspace explains the Windows host requirement and gives the supported native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The feature article explains the Windows workflow, support limits and native hand-off.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded viewer has no native Windows workspace or host-management controls.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "The repository records source-bound outputs, privacy boundaries and host verification.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "container-web-app-builder",
+      "title": "Container web application builder",
+      "requirement": "Build a docked visual studio with palette, canvas, layers, per-element and responsive inspector, routes, data, actions, themes, undo, live previews and project history comparison and restore. Export a versioned project with Dockerfile and Compose. Verify deployment and rollback for local, appliance and AWS targets. Browser projects round-trip with the installed application and disclose deployment hand-offs. Builder context menus lead with target actions and group the rest in one submenu.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application owns the complete workflow and its settings.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "The hosted workspace owes the applicable native or browser workflow and explicit hand-offs.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The documentation site owes the applicable browser workflow and a complete article.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "pending-review",
+          "reason": "Apply the requirement to controls the embedded map owns. Determine the exact integration boundary before classifying individual controls.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Source-bound design, implementation and acceptance evidence support each applicable interface.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "minecraft-whitelist-approval",
+      "title": "Minecraft whitelist approval",
+      "requirement": "Operators manage real native allowlists per server. Eligible visitors self-approve with a short-lived one-time code from their native disconnect and a separately shared URL. Bind approval to server and profile, preserve bans and privileged identities, and prove native readback and ordinary reconnect with rate-limit, replay and expiry checks.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed server manager owns whitelist configuration and native readback.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "design/packages/app/src/main/mcserver/config/schemas/serverProperties.ts"
+            ],
+            "consumer": "Server configuration exposes native whitelist settings.",
+            "limitation": "Visitor one-time approval and real reconnection proof remain pending.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "Hosted server management owns operator controls and a separate visitor access flow.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "not-directly-rendered",
+          "reason": "The documentation site describes the operator and visitor workflows and links to supported product routes.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "A map viewer cannot write native server whitelist state or redeem visitor approval codes.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Provide edition-specific implementation and real server reconnection evidence.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "api-running-machine",
+      "title": "API workbench with Postman parity",
+      "requirement": "Provide a versioned API workbench with collections, folders, variables, environments, authorization and sandboxed pre-request and response scripts. Run data-file iterations with Newman-compatible tooling and support HTTP, WebSocket, Socket.IO, SSE, GraphQL, gRPC and MQTT. Round-trip Postman, OpenAPI, cURL, HAR and Insomnia, generate runnable redacted snippets, and support mocks, documentation and opt-in capture. Prove disposable container and SSH runs with live retained logs and ship the project collection as a read-only example with a copy action. The browser runs supported operations locally and explains hand-offs.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application owns the complete workflow and its settings.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "The hosted workspace owes the applicable native or browser workflow and explicit hand-offs.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The documentation site owes the applicable browser workflow and a complete article.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "pending-review",
+          "reason": "Apply the requirement to controls the embedded map owns. Determine the exact integration boundary before classifying individual controls.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Source-bound design, implementation and acceptance evidence support each applicable interface.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "queue-instead-of-wait",
+      "title": "Queue actions behind active jobs",
+      "requirement": "Offer Queue with the blocking job where actions can safely run in sequence. Show order, cancellation and a queue view. Confirm when queued, start after success, preserve the queue across supported restarts and expose retry, run now or cancel after failure. Explain incompatible combinations and verify each applicable action and blocker.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application owns the complete workflow and its settings.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "applicable",
+          "reason": "The hosted workspace owes the applicable native or browser workflow and explicit hand-offs.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "design/packages/server/src/render/RenderQueuePersistence.ts"
+            ],
+            "consumer": "The hosted renderer persists its render queue.",
+            "limitation": "This does not establish the action-wide queue offer, dependency and confirmation behavior, or native and documentation parity.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
+        },
+        "documentation-site": {
+          "applicability": "applicable",
+          "reason": "The documentation site owes the applicable browser workflow and a complete article.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "pending-review",
+          "reason": "Apply the requirement to controls the embedded map owns. Determine the exact integration boundary before classifying individual controls.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Source-bound design, implementation and acceptance evidence support each applicable interface.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "install-on-path",
+      "title": "Install the application command on PATH",
+      "requirement": "The native installer places one stable launcher on per-user PATH without elevation, leaves unrelated entries intact, retains a single entry through updates and removes only its entry on uninstall. Prove argument forwarding and execution from a new terminal. Portable packages do not modify PATH.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed native form requires a real per-user PATH entry and launcher lifecycle.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "not-applicable",
+          "reason": "A hosted workspace does not install a command into a Windows user profile.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "documentation-site": {
+          "applicability": "not-directly-rendered",
+          "reason": "Explain PATH behavior in installation documentation and verify published installer provenance.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded map is served through a host and installs no local command.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Build and release evidence must prove installation, upgrade and uninstall PATH behavior.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "local-installer-release",
+      "title": "Publish a release from the local installer build",
+      "requirement": "The local build-installer.bat entrypoint publishes a normal release with a unique tag, notices, hashes, required assets and source provenance through the GitHub CLI. Reject dirty or unpublished source, tag collisions and missing output before uploading. Read back the release and assets before reporting publication.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "not-directly-rendered",
+          "reason": "The native build companion surfaces the installer build and release result where it offers that action.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "hosted-workspace": {
+          "applicability": "not-applicable",
+          "reason": "The hosted workspace does not invoke the native installer entrypoint.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "documentation-site": {
+          "applicability": "not-directly-rendered",
+          "reason": "The documentation site consumes the independently verified published release.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded viewer does not run native release publication.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "applicable",
+          "reason": "The root installer entrypoint and authenticated release readback own this behavior.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "build-installer.bat"
+            ],
+            "consumer": "The root installer entrypoint builds a release candidate.",
+            "limitation": "The entrypoint explicitly does not publish. GitHub release publication and readback remain pending.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
+    },
+    {
+      "id": "ci-disabled-drumroll",
+      "title": "CI disabled account notification",
+      "requirement": "When GitHub reports that Actions is disabled for a user, organization or repository, show a drumroll and a persistent accessible account reveal with the scope, trusted account identity, original message, attempted action and recovery. Ordinary validation errors retain their ordinary handling. Respect motion and sound preferences and redact credentials.",
+      "surfaces": {
+        "desktop": {
+          "applicability": "applicable",
+          "reason": "The installed application must handle disabled Actions wherever it invokes Actions directly.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending",
+          "sourceMapping": {
+            "paths": [
+              "design/packages/app/src/main/cirender/actions.ts",
+              "design/packages/app/src/main/cirender/bootstrap.ts"
+            ],
+            "consumer": "The CI render client reads repository Actions enablement and carries the state through bootstrap.",
+            "limitation": "Account-scoped reveal, exact disabled-operation handling and animation acceptance remain pending.",
+            "sourceCommit": "6d88b9674e718114b0e34191c23a04a9f660a5a3"
+          }
+        },
+        "hosted-workspace": {
+          "applicability": "pending-review",
+          "reason": "Inventory direct Actions operations before deciding where the hosted workspace owes the notification.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "documentation-site": {
+          "applicability": "pending-review",
+          "reason": "Determine whether the documentation site directly invokes Actions rather than only reading release data.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        },
+        "embedded-bluemap-viewer": {
+          "applicability": "not-applicable",
+          "reason": "The embedded map viewer has no Actions operation.",
+          "implementation": "not-applicable",
+          "runtimeAcceptance": "not-applicable",
+          "captureAcceptance": "not-applicable"
+        },
+        "repository-deliverables": {
+          "applicability": "supporting-deliverable",
+          "reason": "Preserve redacted evidence for each scope, unrelated 422 responses and motion-off behavior.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
+        }
+      },
+      "sourceEvidence": [],
+      "focusedInventory": null,
+      "reviewState": "pending-review"
     }
   ],
   "deliveryObligations": [
     {
       "id": "documentation-companion",
       "title": "Additional documentation companion",
-      "requirement": "Retain the public GitHub Pages website and additionally deliver its complete documentation and wiki in either a source-bound single portable desktop executable or a container-hosted companion. Verify working internal navigation, current content, privacy and the actual released format independently from the product application.",
+      "requirement": "Retain the public GitHub Pages website and additionally deliver its complete documentation and wiki in either a source-bound single portable desktop executable or a container-hosted companion. Verify working internal navigation, current content, privacy and the actual released format independently from the product application. Also deploy the same reviewed documentation output to Cloudflare Pages, verify the live address and successful deployment, and provide a Canvas page rendering every reviewed source board grouped by canvas page with titles and working audience-appropriate links. An independently maintained board list rejects omissions at build time.",
       "surfaces": {
         "desktop": {
           "applicability": "not-applicable",
@@ -7558,7 +8143,7 @@
         },
         "documentation-site": {
           "applicability": "applicable",
-          "reason": "The existing public website remains required; the additional companion and full offline content/navigation require implementation and acceptance.",
+          "reason": "The public GitHub Pages site, Cloudflare Pages deployment, Canvas coverage and additional companion format each require independent proof.",
           "implementation": "pending-review",
           "runtimeAcceptance": "pending",
           "captureAcceptance": "pending"
@@ -7630,14 +8215,14 @@
     {
       "id": "hosted-deployment-tools",
       "title": "Container deployment and setup tools",
-      "requirement": "For a container-hosted delivery, publish an immutable source-bound image, consume it from tracked Compose configuration, and provide root host.bat detached and interactive-log modes with a keyboard selector. The log view supports follow, service switching and safe exit preserving containers. A tailored portable setup wizard performs real configuration, pull, start and bounded health/LAN URL verification while preserving authentication and data.",
+      "requirement": "For a container-hosted delivery, publish an immutable source-bound image, consume it from tracked Compose configuration, and provide root host.bat detached and interactive-log modes with a keyboard selector. The log view supports follow, service switching and safe exit preserving containers. A tailored portable setup wizard performs real configuration, pull, start and bounded health/LAN URL verification while preserving authentication and data. Also provide a compatible appliance image with the separate Tailscale container and authenticated LAN-only login UI, a supported AWS container and appliance route, and an instance manager with stable state and one-click native deployment tools. Verify publication, boot, real health, authentication and the target-specific accessible link or SSH connection separately. Any inapplicable target requires a documented reason.",
       "surfaces": {
         "desktop": {
-          "applicability": "not-applicable",
-          "reason": "This delivery format has no direct behavior on this surface.",
-          "implementation": "not-applicable",
-          "runtimeAcceptance": "not-applicable",
-          "captureAcceptance": "not-applicable"
+          "applicability": "applicable",
+          "reason": "The portable native deployment companion owns target selection, consent, deployment progress and operation of recorded instances.",
+          "implementation": "pending-review",
+          "runtimeAcceptance": "pending",
+          "captureAcceptance": "pending"
         },
         "hosted-workspace": {
           "applicability": "applicable",
@@ -7672,5 +8257,25 @@
       "focusedInventory": null,
       "reviewState": "pending-review"
     }
-  ]
+  ],
+  "catalogueReview": {
+    "sourceRevision": "772bb210d18888b207e739f541579f230f1fa9ff",
+    "previousCount": 127,
+    "added": 13,
+    "retainedPublicIds": [
+      "clipping-matrix",
+      "public-screenshot-gallery",
+      "mobile-site",
+      "private-documentation-package",
+      "site-pdf-edition",
+      "wiki-pages-sync",
+      "instruction-single-file-editions"
+    ],
+    "consolidated": [
+      {
+        "previousId": "guided-tour",
+        "currentId": "onboarding-wizard"
+      }
+    ]
+  }
 }

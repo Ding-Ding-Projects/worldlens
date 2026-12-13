@@ -104,7 +104,7 @@ describe.skipIf(!gitAvailable)("moving the profile folder", () => {
         expect(await readFile(join(target, "settings.json"), "utf8")).toBe('{"theme":"dark"}');
         expect(await exists(join(target, "Local Storage", "leveldb", "000005.ldb"))).toBe(true);
         expect(await exists(join(target, "Cache"))).toBe(false);
-        // The Lo Mo directory moved with it, with the same latest version.
+        // The Git directory moved with it, with the same latest version.
         const [a, b] = await Promise.all([git(f.defaultProfile, "rev-parse", "HEAD"), git(target, "rev-parse", "HEAD")]);
         expect(a.stdout.trim()).toBe(b.stdout.trim());
         // Nothing was lost from the old folder, and the pointer now names the new one.
