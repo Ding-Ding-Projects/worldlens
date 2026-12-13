@@ -35,6 +35,10 @@
             "types": "./dist/base64Workspace.d.ts",
             "import": "./dist/base64Workspace.js"
         },
+        "./webBuilder": {
+            "types": "./dist/webBuilder/index.d.ts",
+            "import": "./dist/webBuilder/index.js"
+        },
         "./dist/*": "./dist/*"
     }
 }
