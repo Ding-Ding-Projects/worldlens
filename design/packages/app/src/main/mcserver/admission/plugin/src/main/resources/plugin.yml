@@ -1,0 +1,11 @@
+name: WorldLensAdmission
+version: 1.0.0
+api-version: '1.21.4'
+main: org.worldlens.admission.Admission
+commands:
+  wladmit:
+    description: Read and manage native admission from the authenticated server console.
+    permission: worldlens.console
+permissions:
+  worldlens.console:
+    default: false
