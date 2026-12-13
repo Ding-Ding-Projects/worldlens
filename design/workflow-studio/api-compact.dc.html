@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Inspect map health</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>API workspace</span><small>Interactive example</small></header>
+<article>
+<h1>Inspect map health</h1>
+<section><small>Local service · Example collection</small>
+<h2 aria-live="polite">{{heading}}</h2>
+<p>{{detail}}</p>
+<div class="actions"><button class="primary" onClick="{{advance}}">{{action}}</button></div>
+</section>
+<aside style="margin-top:16px"><b>Workflow details</b>
+<p>{{more}}</p>
+<button onClick="{{toggle}}" aria-expanded="{{expanded}}">{{label}}</button></aside>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["start","outcome"],"default":"start"},"$preview":{"width":360,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'start';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const second=stage==='outcome';
+    const expanded=this.state.expanded ?? false;
+    return {...common,heading:second?'200 OK · 42 ms':'GET /health',detail:second?'Status and readiness passed.':'No response yet',
+      action:second?'Clear response':'Send example',advance:show(second?'start':'outcome'),
+      expanded:String(expanded),toggle:()=>this.setState({expanded:!expanded}),
+      label:expanded?'Show less':'Show details',
+      more:expanded?'Send the example request, then simulate an offline host. Transport, redaction and collection storage belong to the product.':'Example only · No changes to your device'};
+  }
+}
+</script>
+</body>
+</html>

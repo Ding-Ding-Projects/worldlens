@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Edit map header</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>Web builder</span><small>Interactive example</small></header>
+<article>
+<h1>Edit map header</h1>
+<div class="split">
+<section>
+<div class="row"><b>Layers</b><button onClick="{{header}}">Header</button><button onClick="{{link}}">Map link</button></div>
+<hr><small>Page preview · Harbour</small>
+<div style="padding:24px;border-radius:18px;background:var(--wl-prim-cont);color:var(--wl-on-prim-cont)">
+<h2>{{title}}</h2>
+<svg width="100%" viewBox="0 0 360 160" role="img" aria-label="Example shoreline">
+<path fill="#235d66" d="M0 0H360V160H0Z"/>
+<path fill="#8fbe93" d="M0 0H208V32H160V80H96V128H32V160H0Z M360 50H304V80H232V136H192V160H360Z"/>
+<path d="M12 24H106V48H262V112H350" fill="none" stroke="#fff2c4" stroke-width="5"/>
+<circle cx="105" cy="48" r="9" fill="#ce6a43" stroke="white" stroke-width="3"/>
+</svg>
+<strong>{{label}} ↗</strong></div>
+</section>
+<aside><small>Inspector</small><h2>{{selected}}</h2>
+<label>Display text<input value="{{value}}" onInput="{{edit}}"></label>
+<button onClick="{{menu}}" aria-expanded="{{expanded}}">Actions ▾</button>
+<div style="display:{{display}}"><p>{{selected}} actions</p><button onClick="{{reset}}">Restore text</button> <button onClick="{{more}}">More actions ›</button><p>{{tools}}</p></div>
+<div class="actions"><button class="primary" onClick="{{save}}">Save revision</button></div><p role="status">{{notice}}</p></aside>
+</div>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["edit","menu","more","saved"],"default":"edit"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'edit';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const isLink = this.state.link ?? false, key = isLink ? 'label' : 'title';
+    const title = this.state.title ?? 'Harbour Atlas', label = this.state.label ?? 'Explore the map';
+    const menu = stage === 'menu' || stage === 'more';
+    return {...common, title, label, selected:isLink ? 'Map link' : 'Header', value:isLink ? label : title,
+      header:()=>this.setState({link:false}), link:()=>this.setState({link:true}),
+      edit:e=>this.setState({[key]:e.target.value,source,stage:'edit'}),
+      menu:show(menu ? 'edit' : 'menu'), expanded:String(menu), display:menu ? 'block' : 'none',
+      reset:()=>this.setState({[key]:null,source,stage:'edit'}), more:show('more'),
+      tools:stage==='more' ? 'Page settings · History · Export · Deploy' : '',
+      save:show('saved'), notice:stage==='saved' ? 'Example revision saved' : 'Draft · Preview only'};
+  }
+}
+</script>
+</body>
+</html>

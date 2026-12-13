@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Publish a map</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>Deployment</span><small>Interactive example</small></header>
+<article>
+<h1>Publish a map</h1>
+<div class="split">
+<section>
+<div class="row"><b>Harbour · Map service</b><span class="badge">Draft</span></div>
+<p>Preview how this service will be hosted.</p>
+<label>Destination<select onChange="{{pick}}"><option>Local container</option><option>SSH host</option><option>VirtualBox</option><option>VMware</option><option>USB drive</option><option>Raspberry Pi</option><option>AWS Fargate</option><option>AWS machine image</option></select></label>
+<h2>Preflight</h2>
+<p>Source checksum · Capacity · Access controls · Health check</p>
+<p>{{policy}}</p><hr>
+<button onClick="{{fail}}">Simulate health check failure</button>
+</section>
+<aside><small>Deployment plan</small>
+<h2>{{target}}</h2><p role="status">{{summary}}</p>
+<progress max="100" value="{{amount}}" aria-label="Example progress"></progress>
+<div class="actions"><button class="primary" onClick="{{next}}">{{label}}</button><button onClick="{{cancel}}">{{other}}</button></div>
+</aside>
+</div>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["plan","review","working","failed","ready"],"default":"plan"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'plan';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const target=this.state.target ?? 'Local container';
+    const steps={plan:['No resources will be created.',0,'Review plan','review'],
+      review:['Confirm the intended target and access scope.',10,'Start simulation','working'],
+      working:['Checking service health',65,'Finish simulation','ready'],
+      failed:['Health check timed out. The previous service stays active.',65,'Try again','plan'],
+      ready:['Sample health check passed. No live address.',100,'Reset example','plan']};
+    const [summary,amount,label,next]=steps[stage];
+    return {...common,target,summary,amount,label,next:show(next),fail:show('failed'),cancel:show('plan'),
+      other:stage==='failed' ? 'Dismiss' : 'Cancel',
+      policy:target.startsWith('AWS') ? 'Review identity, cost and visibility before approval.' : ['USB drive','Raspberry Pi'].includes(target) ? 'No device selected. Writing erases the selected removable drive.' : 'Keep access local. Check the published port and preserve authentication.',
+      pick:e=>this.setState({target:e.target.value,source,stage:'plan'})};
+  }
+}
+</script>
+</body>
+</html>

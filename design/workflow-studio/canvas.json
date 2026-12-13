@@ -1,0 +1,296 @@
+{
+  "v": 3,
+  "title": "Worldlens · Workflow Studio",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "queue",
+      "name": "Operations"
+    },
+    {
+      "id": "api",
+      "name": "API workspace"
+    },
+    {
+      "id": "builder",
+      "name": "Web builder"
+    },
+    {
+      "id": "server",
+      "name": "Server access"
+    },
+    {
+      "id": "settings",
+      "name": "Preferences"
+    },
+    {
+      "id": "deploy",
+      "name": "Deployment"
+    },
+    {
+      "id": "installer",
+      "name": "Packaging"
+    }
+  ],
+  "boards": {
+    "queue.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Job queue",
+      "page": "queue",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "queue-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Job queue · Mobile",
+      "page": "queue",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "api.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Inspect map health",
+      "page": "api",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "api-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Inspect map health · Mobile",
+      "page": "api",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "builder.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Edit map header",
+      "page": "builder",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "builder-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Edit map header · Mobile",
+      "page": "builder",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "server.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Admit a server",
+      "page": "server",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "server-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Admit a server · Mobile",
+      "page": "server",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "settings.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Profile and alerts",
+      "page": "settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "settings-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Profile and alerts · Mobile",
+      "page": "settings",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "deploy.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Publish a map",
+      "page": "deploy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "deploy-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Publish a map · Mobile",
+      "page": "deploy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "installer.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "Build an installer",
+      "page": "installer",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "installer-compact.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 360,
+      "h": 900,
+      "title": "Build an installer · Mobile",
+      "page": "installer",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "queue.dc.html",
+    "queue-compact.dc.html",
+    "api.dc.html",
+    "api-compact.dc.html",
+    "builder.dc.html",
+    "builder-compact.dc.html",
+    "server.dc.html",
+    "server-compact.dc.html",
+    "settings.dc.html",
+    "settings-compact.dc.html",
+    "deploy.dc.html",
+    "deploy-compact.dc.html",
+    "installer.dc.html",
+    "installer-compact.dc.html"
+  ],
+  "notes": {
+    "queue": {
+      "x": 1306,
+      "y": 0,
+      "page": "queue",
+      "maxW": 300,
+      "text": "Job queue. Simulate interruption, retry the backup, cancel the update or run without a fresh backup. Persistent scheduling and actual storage checks belong to the product."
+    },
+    "queue-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "queue",
+      "maxW": 300,
+      "text": "Job queue. Follow the stacked controls with touch or Tab. Simulate interruption, retry the backup, cancel the update or run without a fresh backup. Persistent scheduling and actual storage checks belong to the product."
+    },
+    "api": {
+      "x": 1306,
+      "y": 0,
+      "page": "api",
+      "maxW": 300,
+      "text": "Inspect map health. Send the example request, then simulate an offline host. Transport, redaction and collection storage belong to the product."
+    },
+    "api-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "api",
+      "maxW": 300,
+      "text": "Inspect map health. Follow the stacked controls with touch or Tab. Send the example request, then simulate an offline host. Transport, redaction and collection storage belong to the product."
+    },
+    "builder": {
+      "x": 1306,
+      "y": 0,
+      "page": "builder",
+      "maxW": 300,
+      "text": "Edit map header. Select a layer, change its title and open the action menu. Actual history, export and deployment belong to the product."
+    },
+    "builder-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "builder",
+      "maxW": 300,
+      "text": "Edit map header. Follow the stacked controls with touch or Tab. Select a layer, change its title and open the action menu. Actual history, export and deployment belong to the product."
+    },
+    "server": {
+      "x": 1306,
+      "y": 0,
+      "page": "server",
+      "maxW": 300,
+      "text": "Admit a server. Switch targets and simulate an unreachable server. Real identity checks and network access belong to the product."
+    },
+    "server-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "server",
+      "maxW": 300,
+      "text": "Admit a server. Follow the stacked controls with touch or Tab. Switch targets and simulate an unreachable server. Real identity checks and network access belong to the product."
+    },
+    "settings": {
+      "x": 1306,
+      "y": 0,
+      "page": "settings",
+      "maxW": 300,
+      "text": "Profile and alerts. Choose a sample folder, dismiss the reminder and try recovery. File moves and notification timing belong to the product."
+    },
+    "settings-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "settings",
+      "maxW": 300,
+      "text": "Profile and alerts. Follow the stacked controls with touch or Tab. Choose a sample folder, dismiss the reminder and try recovery. File moves and notification timing belong to the product."
+    },
+    "deploy": {
+      "x": 1306,
+      "y": 0,
+      "page": "deploy",
+      "maxW": 300,
+      "text": "Publish a map. Choose a destination, inspect the plan and simulate a failed health check. Resource creation, cost approval and rollback belong to the product."
+    },
+    "deploy-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "deploy",
+      "maxW": 300,
+      "text": "Publish a map. Follow the stacked controls with touch or Tab. Choose a destination, inspect the plan and simulate a failed health check. Resource creation, cost approval and rollback belong to the product."
+    },
+    "installer": {
+      "x": 1306,
+      "y": 0,
+      "page": "installer",
+      "maxW": 300,
+      "text": "Build an installer. Change output format, inspect the payload and try the failure state. Toolchain discovery, signing and installation belong to the product."
+    },
+    "installer-compact": {
+      "x": 2066,
+      "y": 0,
+      "page": "installer",
+      "maxW": 300,
+      "text": "Build an installer. Follow the stacked controls with touch or Tab. Change output format, inspect the payload and try the failure state. Toolchain discovery, signing and installation belong to the product."
+    }
+  },
+  "designSystems": []
+}

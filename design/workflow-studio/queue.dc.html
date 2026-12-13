@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Job queue</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>Operations</span><small>Interactive example</small></header>
+<article>
+<h1>Job queue</h1>
+<div class="split">
+<section>
+<div class="row"><b>01 &nbsp; Back up Harbour</b><span class="badge">{{status}}</span></div>
+<progress value="{{amount}}" max="100" aria-label="Backup progress"></progress>
+<p>{{hint}}</p>
+<div class="row"><button onClick="{{interrupt}}">{{simulate}}</button></div>
+<hr>
+<h2>02 &nbsp; Update renderer</h2>
+<p>{{detail}}</p>
+</section>
+<aside><small>Harbour · Local</small><h2 aria-live="polite">{{heading}}</h2><p>{{reason}}</p>
+<div class="actions">
+<button class="primary" onClick="{{act}}">{{action}}</button>
+<button onClick="{{alternative}}">{{other}}</button>
+<button onClick="{{cancel}}">{{cancelLabel}}</button>
+</div></aside>
+</div>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["waiting","paused","running","cancelled"],"default":"waiting"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'waiting';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const paused = stage === 'paused', override = stage === 'override', done = stage === 'running' || override, empty = stage === 'cancelled', busy = stage === 'waiting';
+    return {...common, status: paused || override ? 'Stopped' : done ? 'Saved' : 'Running', amount:done && !override ? 100 : 68,
+      hint: paused || override ? 'Storage is full. Free space and retry the backup.' : done ? 'Archive verified · 4.8 GB' : '68% · Saving region files',
+      simulate: paused || done ? 'Reset example' : 'Simulate interruption',
+      interrupt:show(paused || done ? 'waiting' : 'paused'),
+      detail: empty ? 'Removed from the queue' : paused ? 'Waiting for your decision' : done ? 'Running now' : 'First in line · Runs after Back up Harbour',
+      heading:paused ? 'Update paused' : done ? 'Update started' : empty ? 'No waiting jobs' : 'Update queued',
+      reason:override ? 'You chose to update without a new backup.' : paused ? 'The backup stopped. Retry it or continue without a new backup.' : done ? 'Backup complete. The update started automatically.' : empty ? 'The running backup is unchanged.' : 'The renderer needs exclusive access to Harbour. You can close this view.',
+      action:paused ? 'Try again' : done ? 'Reset example' : empty ? 'Queue update' : 'Complete backup',
+      act:show(busy ? 'running' : 'waiting'), other:paused ? 'Run now' : 'Show paused example', alternative:show(paused ? 'override' : 'paused'),
+      cancel:show(done || empty ? 'waiting' : 'cancelled'), cancelLabel: done || empty ? 'Show waiting example' : 'Cancel update'};
+  }
+}
+</script>
+</body>
+</html>

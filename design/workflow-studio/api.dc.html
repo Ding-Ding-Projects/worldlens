@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Inspect map health</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>API workspace</span><small>Interactive example</small></header>
+<article>
+<h1>Inspect map health</h1>
+<div class="split">
+<section>
+<div class="row"><b>Worldlens / Example collection</b><span class="badge">Read only</span></div>
+<p>Local service · No authentication</p>
+<label>GET<input value="/health" readonly></label>
+<div class="actions"><button class="primary" onClick="{{send}}">Send example</button><button onClick="{{offline}}">Simulate offline</button></div>
+<hr><h2>Response</h2><p role="status">{{response}}</p>
+<code>{{body}}</code>
+</section>
+<aside><small>Collection runner</small><h2>Map readiness</h2><p>1 request · 2 assertions</p>
+<p>{{tests}}</p><hr><b>Execution target</b>
+<label><select onChange="{{pick}}"><option>Local</option><option>Disposable container</option><option>SSH host</option></select></label>
+<p>{{target}}</p><button onClick="{{copy}}">{{copyText}}</button></aside></div>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["ready","response","offline"],"default":"ready"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'ready';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const ok = stage === 'response', offline = stage === 'offline';
+    return {...common, send:show('response'), offline:show('offline'),
+      response:ok ? '200 OK · 42 ms · Example response' : offline ? 'Host unreachable. Check the service and retry.' : 'Ready to send',
+      body:ok ? JSON.stringify({status:'ready'}) : 'No response body',
+      tests:ok ? 'Status 200 and readiness passed.' : 'Checks have not run.',
+      pick:e=>this.setState({target:e.target.value}), target:this.state.target ?? 'Local',
+      copy:()=>this.setState({copied:true}), copyText:this.state.copied ? 'Example copied' : 'Make a copy'};
+  }
+}
+</script>
+</body>
+</html>

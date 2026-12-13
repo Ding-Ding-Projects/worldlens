@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldlens · Admit a server</title>
+<script src="../support.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<x-dc>
+<main class="{{motion}}" data-wl-theme="{{theme}}" style="--accent:{{accent}}">
+<header><strong>◈ &nbsp; Worldlens</strong><span>Server access</span><small>Interactive example</small></header>
+<article>
+<h1>Admit a server</h1>
+<div class="split">
+<section>
+<div class="row"><b>Harbour</b><span class="badge">Java · 1.21.4</span></div>
+<p>Review this server before adding it to your workspace.</p>
+<label>Target<select onChange="{{pick}}"><option>Local process</option><option>Local container</option><option>SSH process</option><option>SSH container</option></select></label>
+<label>Source folder<input value="Harbour" readonly></label>
+<button onClick="{{invalid}}">Simulate invalid folder</button>
+<hr><b>Readiness checks</b><p>{{checks}}</p>
+</section>
+<aside><small>Admission</small><h2>{{target}}</h2><p role="status">{{summary}}</p>
+<div class="actions"><button class="primary" onClick="{{next}}">{{action}}</button>
+<button onClick="{{offline}}">Simulate offline</button><button onClick="{{reset}}">Start over</button></div>
+</aside></div>
+</article>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8FCDFF","options":["#8FCDFF","#7FD19A","#D1BFE7","#FFB68A"]},"motion":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"stage":{"editor":"enum","options":["check","ready","invalid","offline","added"],"default":"check"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const source = this.props.stage ?? 'check';
+    const stage = this.state.source === source ? this.state.stage : source;
+    const show = next => () => this.setState({source, stage:next});
+    const common = {theme:this.props.theme ?? 'dark', motion:this.props.motion === false ? '' : 'motion', accent:this.props.accent ?? '#8FCDFF'};
+    const ready = stage==='ready', added = stage==='added';
+    return {...common, pick:e=>this.setState({target:e.target.value,source,stage:'check'}),
+      target:this.state.target ?? 'Local process', invalid:show('invalid'),offline:show('offline'),reset:show('check'),
+      checks:ready || added ? 'Folder readable · Version supported · Target reachable' : 'Folder, version and target require verification.',
+      summary:({invalid:'No level.dat found. Choose a world folder.',offline:'Host unreachable. Check the connection before retrying.',ready:'Review complete. Adding this example will not start a server.',added:'Added to the example workspace.'})[stage] ?? 'Only validated targets can be added.',
+      action:added ? 'Reset example' : ready ? 'Add server' : 'Check target', next:show(added ? 'check' : ready ? 'added' : 'ready')};
+  }
+}
+</script>
+</body>
+</html>
