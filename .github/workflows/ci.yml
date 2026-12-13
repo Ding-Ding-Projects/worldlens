@@ -1,7 +1,9 @@
 name: CI
+run-name: ${{ inputs.release_request_id && format('Local installer release {0}', inputs.release_request_id) || github.event.head_commit.message || github.ref_name }}
 
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -10,6 +12,14 @@ on:
         required: false
         default: true
         type: boolean
+      expected_commit:
+        description: Exact source SHA for a local installer release request
+        required: false
+        type: string
+      release_request_id:
+        description: Correlation identifier for a local installer release request
+        required: false
+        type: string
 
 # No *workflow*-level concurrency group: a run is never wholesale-cancelled by a later one.
 #
@@ -22,11 +32,9 @@ on:
 # switched off - avoided the same way, by not sharing a group at all.
 #
 # The only cancellable job below is `check`, whose result is not a release artifact and is
-# intentionally observed through `always()` by its consumers. Every release-producing or
-# release-prerequisite job (`jars`, `package`, `test-world`, and `release`) deliberately has no
-# concurrency group: a later commit must not evict an in-flight or pending producer or publisher.
-# Unique run-number tags keep concurrent publication identities distinct, so the every-push
-# release contract does not need a shared pending slot.
+# intentionally observed through `always()` by its consumers. Builds remain independent.
+# Publication serializes only contenders targeting the same exact commit. A newer queued
+# contender for the same source may replace an older pending job without losing a revision.
 
 permissions:
   contents: read
@@ -53,6 +61,17 @@ jobs:
       # is a real, visible failure instead.
       MBM_VENDOR_REQUIRED: "1"
     steps:
+      - name: Confirm the local release source
+        if: inputs.expected_commit != ''
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != refs/heads/main ] || [ "$EXPECTED_COMMIT" != "$GITHUB_SHA" ]; then
+            echo "::error::The dispatch resolved to a different source than requested."
+            exit 1
+          fi
+
       # The vendored BlueMap submodule used to be skipped here as a large Java reference
       # tree nothing in the build read - but packages/config's cross-checks above now
       # read it, and MBM_VENDOR_REQUIRED turns its absence into a hard failure rather
@@ -1114,14 +1133,15 @@ jobs:
       && github.event_name != 'pull_request'
       && github.ref == 'refs/heads/main'
       && (github.event_name == 'push' || inputs.publish_release == true)
+      && (inputs.expected_commit == '' || inputs.expected_commit == github.sha)
       && needs.package.result == 'success'
       && needs.jars.result == 'success'
       && needs.test-world.result == 'success'
     runs-on: ubuntu-24.04
-    # This release job deliberately has no concurrency group. Every push and nominated dispatch
-    # must retain its own release attempt; a shared group would keep only one pending job and let
-    # a third nomination evict the middle commit before publication.
-    #
+    concurrency:
+      group: worldlens-release-${{ github.sha }}
+      cancel-in-progress: false
+
     # The tag is the exact Squirrel/app version with a leading `v`:
     # `v<major>.<minor>.<run number>`. The committed resolver supplies that same identity
     # to packaging and publication so update.electronjs.org compares the release and

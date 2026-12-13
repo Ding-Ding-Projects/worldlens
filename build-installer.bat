@@ -12,11 +12,13 @@ rem  The candidate is the positive monotonic release ordinal used by
 rem  scripts/release-version.mjs. It is mandatory: guessing from one machine's
 rem  installed folders produced older Squirrel packages that could not update.
 rem
-rem  This script builds but never publishes, tags, pushes or signs. Every emitted
-rem  executable must have Authenticode status NotSigned.
+rem  Interactive runs request a release through GitHub CLI after packaging.
+rem  /s, --silent, SILENT=1, and --package-only keep the build local.
+rem  Every emitted executable must have Authenticode status NotSigned.
 rem ===========================================================================
 
 set "SILENT_MODE=0"
+set "PACKAGE_ONLY=0"
 set "RELEASE_CANDIDATE=%WORLDLENS_RELEASE_CANDIDATE%"
 
 :parse_arguments
@@ -29,11 +31,17 @@ if /i "%~1"=="--help" goto :usage_success
 if /i "%~1"=="-h" goto :usage_success
 if "%~1"=="/?" goto :usage_success
 if /i "%~1"=="--candidate" goto :candidate_argument
+if /i "%~1"=="--package-only" goto :package_only_argument
 if not defined RELEASE_CANDIDATE goto :positional_candidate
 goto :unknown_argument
 
 :silent_argument
 set "SILENT_MODE=1"
+shift /1
+goto :parse_arguments
+
+:package_only_argument
+set "PACKAGE_ONLY=1"
 shift /1
 goto :parse_arguments
 
@@ -56,6 +64,8 @@ if errorlevel 1 (
     exit /b 2
 )
 if defined SILENT if not "%SILENT%"=="0" set "SILENT_MODE=1"
+if "%SILENT_MODE%"=="1" set "PACKAGE_ONLY=1"
+if /i "%GITHUB_ACTIONS%"=="true" set "PACKAGE_ONLY=1"
 if not defined RELEASE_CANDIDATE goto :candidate_missing
 set "WORLDLENS_RELEASE_CANDIDATE=%RELEASE_CANDIDATE%"
 powershell -NoProfile -Command "if($env:WORLDLENS_RELEASE_CANDIDATE -notmatch '^[1-9][0-9]*$'){exit 1}"
@@ -142,7 +152,12 @@ if errorlevel 2 goto :source_status_failed
 if errorlevel 1 goto :dirty_source
 echo       commit %COMMIT%
 echo       working tree is clean
+if "%PACKAGE_ONLY%"=="1" goto :stage_jar
+%POWERSHELL_EXE% -NoProfile -File "%ROOT%scripts\local-installer-release.ps1" -Phase Preflight -Root "%ROOT%." -BuildCommit "%COMMIT%"
+if "%ERRORLEVEL%"=="10" goto :release_exists
+if errorlevel 1 goto :publication_failed
 
+:stage_jar
 rem --- Stage the actual renderer jar -----------------------------------------
 rem bootstrap.mjs builds the CLI shadow jar; this committed helper validates and
 rem copies exactly that jar into the directory electron-builder bundles.
@@ -276,14 +291,30 @@ echo    This installer is UNSIGNED, permanently and on purpose. Windows
 echo    SmartScreen may identify an unknown publisher. The SHA-256 digest detects
 echo    changed bytes; it does not authenticate the publisher or author.
 echo.
-echo    Nothing has been published, tagged or pushed.
+if "%PACKAGE_ONLY%"=="1" goto :package_only_complete
+%POWERSHELL_EXE% -NoProfile -File "%ROOT%scripts\local-installer-release.ps1" -Phase Publish -Root "%ROOT%." -BuildCommit "%COMMIT%"
+if errorlevel 1 goto :publication_failed
+goto :installer_complete
 
+:package_only_complete
+echo    Package-only mode. No publication was requested.
+
+:installer_complete
 if "%SILENT_MODE%"=="1" exit /b 0
 echo.
 choice /c YN /n /m "Open the folder containing the installer? [Y/N] "
 if errorlevel 2 exit /b 0
 start "" explorer "%OUTPUT%"
 exit /b 0
+
+:release_exists
+call :cleanup_temporary
+exit /b 0
+
+:publication_failed
+echo ERROR: Could not verify publication for installer source %COMMIT%. 1>&2
+call :cleanup_temporary
+exit /b 1
 
 :probe_clean_tree
 rem Content-aware diffs distinguish rewritten-but-identical generated files from real changes.
@@ -343,7 +374,7 @@ if errorlevel 1 goto :restore_failed
 goto :package_directory_failed
 
 :usage_success
-echo Usage: build-installer.bat --candidate ^<positive release ordinal^> [/s]
+echo Usage: build-installer.bat --candidate ^<positive release ordinal^> [/s] [--package-only]
 echo        WORLDLENS_RELEASE_CANDIDATE may supply the same explicit value.
 exit /b 0
 
@@ -360,7 +391,7 @@ echo ERROR: unknown argument %~1. 1>&2
 goto :usage_failure
 
 :usage_failure
-echo Usage: build-installer.bat --candidate ^<positive release ordinal^> [/s] 1>&2
+echo Usage: build-installer.bat --candidate ^<positive release ordinal^> [/s] [--package-only] 1>&2
 exit /b 2
 
 :temporary_collision
